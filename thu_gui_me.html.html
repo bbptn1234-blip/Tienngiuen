@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thư 20/10 Gửi Mẹ 💌</title>
+<style>
+  body {
+    background: #ffeef3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    font-family: 'Segoe UI', cursive;
+    transition: background 0.6s ease;
+  }
+  .container { position: relative; transform: translateX(-120%); transition: transform 1.5s ease; }
+  .container.show { transform: translateX(0); }
+  .envelope { position: relative; width: 280px; height: 180px; background: #f9b8c6; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); transition: transform 1s ease; cursor: pointer; overflow: hidden; }
+  .flap { position: absolute; width: 100%; height: 100%; background: #f5a6b8; clip-path: polygon(0 0, 50% 50%, 100% 0); transform-origin: top; transition: transform 0.8s ease; z-index: 3; }
+  .heart { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 22px; color: #e04565; z-index: 4; }
+  .letter { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%); width: 90%; height: 130px; background: #fff; border-radius: 6px; text-align: center; padding-top: 30px; font-size: 16px; color: #7a4a53; line-height: 1.5; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 1s ease; z-index: 2; }
+  .flower { position: absolute; width: 60px; top: -20px; opacity: 0; transition: transform 1s ease, opacity 1s ease; }
+  .flower.left { left: -10px; } .flower.right { right: -10px; }
+  .open .flap { transform: rotateX(180deg); } .open .letter { transform: translateX(-50%) translateY(-35%); }
+  .open .flower { transform: translateY(-15px); opacity: 1; }
+  .zoom { transform: scale(2) translateY(-20%); z-index: 10; }
+  .backdrop { position: fixed; inset: 0; background: rgba(255, 240, 245, 0.9); opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
+  .backdrop.show { opacity: 1; pointer-events: all; }
+  .message { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 320px; padding: 25px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.15); opacity: 0; transition: opacity 0.8s ease; text-align: left; color: #5e2c35; }
+  .message.show { opacity: 1; }
+  .signature { position: fixed; bottom: 25px; right: 30px; font-size: 20px; color: #d1466c; font-weight: 600; font-family: 'Brush Script MT', cursive; opacity: 0; transition: opacity 1.2s ease; }
+  .signature.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="heart">❤️</div>
+    <div class="letter"><p><strong>Happy Women's Day</strong><br>20/10 Mẹ iu 💖</p></div>
+    <img src="https://i.imgur.com/YqZgMYz.png" class="flower left" alt="flower">
+    <img src="https://i.imgur.com/YqZgMYz.png" class="flower right" alt="flower">
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop">
+  <div class="message" id="message">
+    <h3>💌 Gửi mẹ yêu của con,</h3>
+    <p>Nhân ngày 20/10 – ngày đặc biệt dành cho những người phụ nữ tuyệt vời,
+    con muốn nói rằng: Mẹ chính là người phụ nữ đặc biệt nhất trong cuộc đời con.
+    Cảm ơn mẹ vì luôn hi sinh, yêu thương và dành tất cả cho gia đình mình.
+    Chúc mẹ luôn mạnh khỏe, xinh đẹp và hạnh phúc thật nhiều. 💖</p>
+  </div>
+</div>
+
+<div class="signature" id="signature">Gửi Mẹ 💌</div>
+
+<script>
+  const container = document.getElementById('container');
+  const envelope = document.getElementById('envelope');
+  const backdrop = document.getElementById('backdrop');
+  const message = document.getElementById('message');
+  const letter = document.querySelector('.letter');
+  const signature = document.getElementById('signature');
+  let step = 0;
+  letter.style.display = 'none';
+  window.onload = () => { setTimeout(() => container.classList.add('show'), 300); };
+  envelope.onclick = () => {
+    step++;
+    if (step === 1) {
+      letter.style.display = 'block';
+      envelope.classList.add('open');
+    } else if (step === 2) {
+      envelope.classList.add('zoom');
+      backdrop.classList.add('show');
+      message.classList.add('show');
+      setTimeout(() => signature.classList.add('show'), 1000);
+    } else {
+      envelope.classList.remove('open', 'zoom');
+      backdrop.classList.remove('show');
+      message.classList.remove('show');
+      signature.classList.remove('show');
+      letter.style.display = 'none';
+      step = 0;
+    }
+  };
+</script>
+</body></html>
